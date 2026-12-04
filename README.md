@@ -43,3 +43,7 @@ Learn more about [working with the Wix CLI](https://support.wix.com/en/article/v
 
 ## Invite contributors to work with you
 Git Integration & Wix CLI extends Editor X's [concurrent editing](https://support.wix.com/en/article/editor-x-about-concurrent-editing) capabilities. Invite other developers as collaborators on your [site](https://support.wix.com/en/article/inviting-people-to-contribute-to-your-site) and your [GitHub repo](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-access-to-your-personal-repositories/inviting-collaborators-to-a-personal-repository). Multiple developers can work on a site's code at once.
+
+## Jai Hanuman Scrap website
+
+The static website is in `site/`. The `Deploy static website to GitHub Pages` workflow publishes it from the `main` branch at `https://saikirandusa.github.io/jai-hanuman-scrap-de/`. The Wix Home page embeds that URL so the existing Wix site can display the responsive website while retaining its other pages.
