@@ -2,9 +2,21 @@
 // “Hello, World!” Example: https://learn-code.wix.com/en/article/hello-world
 
 $w.onReady(function () {
-    // Write your JavaScript here
+    const websiteEmbed = $w('#scrapWebsiteEmbed');
 
-    // To select an element by ID use: $w('#elementID')
+    websiteEmbed.onMessage((event) => {
+        const message = event.data;
+        if (
+            !message ||
+            typeof message !== 'object' ||
+            message.type !== 'scrap-website-height' ||
+            typeof message.height !== 'number' ||
+            !Number.isFinite(message.height) ||
+            message.height <= 0
+        ) {
+            return;
+        }
 
-    // Click 'Preview' to run your code
+        websiteEmbed.height = Math.min(Math.ceil(message.height), 16000);
+    });
 });
