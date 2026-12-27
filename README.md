@@ -1,3 +1,19 @@
+# Jai Hanuman Scrap Dealers
+
+[Live site](https://www.jaihanumanscrap.com/) | [What we buy](https://www.jaihanumanscrap.com/what-we-buy) | [Wix dashboard](https://manage.wix.com/dashboard/0427411e-2b0f-4600-abc5-2e0588abef55)
+
+The shared pages, photos, styles and WhatsApp enquiry logic live in `site/`. The [Wix Headless project](headless/README.md) serves this same content directly on Wix. Run the build, test and release commands in the headless directory to update the live site.
+
+The older Wix Editor project is at the repository root. Its Home page embeds the [GitHub Pages build](https://saikirandusa.github.io/jai-hanuman-scrap-de/), which the GitHub Actions workflow publishes for changes to `site/` on `main`. The Wix Editor and Headless deployments are independent. The Editor uses layout 45, which contains the current website component. Layout 33 predates that component. Keep the Editor project for rollback.
+
+The public URL mapping in `src/public/legacyRoutes.js` is shared by the two deployments. Only listed paths are redirected.
+
+---
+
+## Previous Wix Editor setup
+
+The instructions below apply only to the original Wix Editor project retained for rollback.
+
 # Git Integration & Wix CLI <img align="left" src="https://user-images.githubusercontent.com/89579857/185785022-cab37bf5-26be-4f11-85f0-1fac63c07d3b.png">
 
 This repo is part of Git Integration & Wix CLI, a set of tools that allows you to write, test, and publish code for your Wix site locally on your computer. 
@@ -43,11 +59,3 @@ Learn more about [working with the Wix CLI](https://support.wix.com/en/article/v
 
 ## Invite contributors to work with you
 Git Integration & Wix CLI extends Editor X's [concurrent editing](https://support.wix.com/en/article/editor-x-about-concurrent-editing) capabilities. Invite other developers as collaborators on your [site](https://support.wix.com/en/article/inviting-people-to-contribute-to-your-site) and your [GitHub repo](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-access-to-your-personal-repositories/inviting-collaborators-to-a-personal-repository). Multiple developers can work on a site's code at once.
-
-## Jai Hanuman Scrap website
-
-The shared pages, photos, styles and WhatsApp enquiry logic live in `site/`. The [Wix Headless project](headless/README.md) serves this same content directly on Wix. Use its build, release and test commands for the direct site.
-
-The older Wix Editor project is at the repository root. Its Home page embeds the [GitHub Pages build](https://saikirandusa.github.io/jai-hanuman-scrap-de/), which the GitHub Actions workflow publishes for changes to `site/` on `main`. The Wix Editor and Headless deployments are independent. The Editor uses layout 45, which contains the current website component. Layout 33 predates that component. Keep the Editor project for rollback.
-
-The public URL mapping in `src/public/legacyRoutes.js` is shared by the two deployments. Only listed paths are redirected.
