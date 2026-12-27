@@ -1,10 +1,18 @@
-// API Reference: https://www.wix.com/velo/reference/api-overview/introduction
-// “Hello, World!” Example: https://learn-code.wix.com/en/article/hello-world
+import wixLocationFrontend from 'wix-location-frontend';
+import wixWindowFrontend from 'wix-window-frontend';
+import { legacyRoutes } from 'public/legacyRoutes';
 
 $w.onReady(function () {
-    // Write your JavaScript here
+    const copyright = $w('#text15');
+    if (copyright && copyright.html) {
+        copyright.html = copyright.html.replace(/\b20\d{2} by JH\b/, '2027 by JH');
+    }
 
-    // To select an element by ID use: $w('#elementID')
-
-    // Click 'Preview' to run your code
+    if (wixWindowFrontend.rendering.env === 'browser') {
+        const path = new URL(wixLocationFrontend.url).pathname.replace(/\/+$/, '').toLowerCase();
+        const section = legacyRoutes[path];
+        if (section) {
+            wixLocationFrontend.to('/?section=' + section);
+        }
+    }
 });

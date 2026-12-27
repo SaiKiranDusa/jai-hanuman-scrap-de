@@ -1,22 +1,16 @@
-// API Reference: https://www.wix.com/velo/reference/api-overview/introduction
-// “Hello, World!” Example: https://learn-code.wix.com/en/article/hello-world
+import wixLocationFrontend from 'wix-location-frontend';
+import { pageForSection } from 'public/legacyRoutes';
 
 $w.onReady(function () {
-    const websiteEmbed = $w('#scrapWebsiteEmbed');
+    // The old Editor component points to https://undefined. Collapse it
+    // during server rendering as well as on the client until it is removed.
+    const obsoleteFrame = $w('#html1');
+    if (obsoleteFrame && !obsoleteFrame.collapsed) {
+        obsoleteFrame.collapse();
+    }
 
-    websiteEmbed.onMessage((event) => {
-        const message = event.data;
-        if (
-            !message ||
-            typeof message !== 'object' ||
-            message.type !== 'scrap-website-height' ||
-            typeof message.height !== 'number' ||
-            !Number.isFinite(message.height) ||
-            message.height <= 0
-        ) {
-            return;
-        }
-
-        websiteEmbed.height = Math.min(Math.ceil(message.height), 16000);
-    });
+    const destination = pageForSection(wixLocationFrontend.query.section);
+    if (destination) {
+        $w('#scrapWebsiteEmbed').src = 'https://saikirandusa.github.io/jai-hanuman-scrap-de/' + destination;
+    }
 });
