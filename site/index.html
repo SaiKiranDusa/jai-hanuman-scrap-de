@@ -12,14 +12,14 @@
     <link rel="icon" type="image/png" href="assets/jai-hanuman-mark.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" /></noscript>
+    <link rel="prefetch" href="what-we-buy.html" />
     <script src="script.js" defer></script>
   </head>
-  <body>
+  <body id="top">
     <div class="topline">
       <div class="wrap topline__inner">
         <span class="open-indicator"><span></span> Your neighbourhood scrap partner</span>
@@ -200,7 +200,7 @@
         </div>
       </section>
 
-      <section class="section faq-section">
+      <section class="section faq-section" id="faq">
         <div class="wrap faq-layout">
           <div class="faq-intro">
             <div class="eyebrow eyebrow--dark"><span class="eyebrow__line"></span> Good to know</div>
@@ -284,7 +284,10 @@
           <span><strong>Follow along</strong><small>@jai_hanuman_scrap_dealers ↗</small></span>
         </a>
       </div>
-      <div class="wrap footer-bottom"><span>© <span id="current-year"></span> Jai Hanuman Scrap Dealers. Made for our neighbourhood.</span><a href="#home">Back to top ↑</a></div>
+      <div class="wrap footer-bottom">
+        <span>© 2027 Jai Hanuman Scrap Dealers. Made for our neighbourhood.</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
     </footer>
 
     <a class="floating-whatsapp" href="https://wa.me/919949778853?text=Hi%20Jai%20Hanuman%20Scrap%20Dealers%2C%20I%E2%80%99d%20like%20to%20ask%20about%20selling%20scrap." target="_blank" rel="noopener noreferrer" aria-label="Chat with Jai Hanuman Scrap Dealers on WhatsApp">

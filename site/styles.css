@@ -34,8 +34,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .brand__mark { width: 37px; height: 37px; color: #83a93c; display: block; }
 .brand__mark svg { width: 100%; height: 100%; }
-.brand__text { display: flex; flex-direction: column; 800 18px/1.05 var(--font-display); letter-spacing: -.055em; }
-.brand__text > span { margin-top: 4px; 700 9px/1 var(--font-body); letter-spacing: .2em; color: #839079; }
+.brand__text { display: flex; flex-direction: column; font: 800 18px/1.05 var(--font-display); letter-spacing: -.055em; }
+.brand__text > span { margin-top: 4px; font: 700 9px/1 var(--font-body); letter-spacing: .2em; color: #839079; }
 .nav { display: flex; align-items: center; gap: 33px; color: #42564a; font-size: 14px; font-weight: 600; }
 .nav > a:not(.nav__cta) { transition: color .2s ease; }
 .nav > a:not(.nav__cta):hover { color: #7d9d2d; }
@@ -242,10 +242,20 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .footer-map > span { position: absolute; top: 15px; left: 14px; color: var(--lime); font-size: 19px; }
 .footer-map b { position: absolute; right: 13px; bottom: 12px; color: var(--lime); }
 .footer-bottom { min-height: 48px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #ffffff20; color: #91a291; font-size: 11px; }
-.footer-bottom a { color: #c6d0bf; }
+.footer-bottom a[href="#top"] { color: #c6d0bf; white-space: nowrap; }
 .floating-whatsapp { position: fixed; z-index: 30; right: 22px; bottom: 22px; width: 49px; height: 49px; display: grid; place-items: center; border: 2px solid #f6f7f0; border-radius: 50%; background: #2dbd63; color: #fff; box-shadow: 0 4px 18px #102f2733; transition: transform .2s; }
 .floating-whatsapp:hover { transform: translateY(-3px) scale(1.04); }
 .floating-whatsapp svg { width: 26px; height: 26px; }
+
+/* Leave space beside Back to top when the chat shortcut floats over the page. */
+@media (max-width: 1340px) {
+  .footer-bottom { padding-right: 60px; }
+}
+@media (min-width: 701px) {
+  .gallery-page .footer-bottom { padding: 12px 0; gap: 24px; }
+  .gallery-page .footer-bottom span { margin-right: auto; }
+  .gallery-page .floating-whatsapp { position: static; flex-shrink: 0; }
+}
 
 @media (max-width: 960px) {
   .wrap { width: min(100% - 44px, 760px); }
@@ -385,7 +395,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .instagram-card { display: flex; align-items: center; gap: 12px; align-self: start; padding: 9px; border: 1px solid #ffffff24; border-radius: 4px; background: #ffffff08; }
 .instagram-card img { display: block; width: 144px; height: 144px; border-radius: 2px; object-fit: cover; background: #fff; }
 .instagram-card strong, .instagram-card small { display: block; }
-.instagram-card strong { color: #f0f3e7; 700 12px var(--font-display); }
+.instagram-card strong { color: #f0f3e7; font: 700 12px var(--font-display); }
 .instagram-card small { max-width: 120px; margin-top: 5px; color: #bac8b5; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
 
 .gallery-hero { position: relative; overflow: hidden; background: #eef0e5; }
@@ -461,4 +471,20 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 420px) {
   .gallery-card { flex-basis: 89vw; }
   .gallery-contact__actions { align-items: flex-start; flex-direction: column; }
+}
+
+/* The legacy Wix desktop frame is sized for Home. In that frame only,
+   show all ten photos in two columns and use its full height for the gallery. */
+@media (min-width: 960px) and (min-height: 3000px) {
+  html.embedded { scroll-padding-top: 0; }
+  .embedded body { min-height: 100vh; display: flex; flex-direction: column; }
+  .embedded .footer { margin-top: auto; }
+  .embedded .gallery-page main,
+  .embedded .gallery-section,
+  .embedded .gallery-section > .wrap { display: flex; flex: 1; flex-direction: column; }
+  .embedded .gallery-controls { display: none; }
+  .embedded .gallery-track { display: grid; flex: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+  .embedded .gallery-card { display: flex; flex-direction: column; }
+  .embedded .gallery-card__image { flex: 1; min-height: 240px; height: auto; position: relative; }
+  .embedded .gallery-card__image img { position: absolute; inset: 0; }
 }

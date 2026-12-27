@@ -9,12 +9,34 @@ if (materialSelect && requestedMaterial && Array.from(materialSelect.options).so
 
 const isEmbedded = window.parent !== window;
 if (isEmbedded) {
+  document.documentElement.classList.add("embedded");
   document.querySelectorAll('a[href^="http"]').forEach((link) => {
     if (new URL(link.href).origin !== window.location.origin) {
       link.target = "_blank";
       link.rel = "noopener noreferrer";
     }
   });
+
+  // A fragment alone scrolls only the iframe. scrollIntoView also brings
+  // the section into the outer viewport when Wix owns the scrollbar.
+  const showSection = () => {
+    const id = window.location.hash.slice(1) || "top";
+    document.getElementById(id)?.scrollIntoView({ block: "start" });
+  };
+  window.addEventListener("hashchange", showSection);
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    // Following the same fragment twice doesn't trigger hashchange.
+    if (link && link.hash === window.location.hash && event.button === 0 &&
+        !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      showSection();
+    }
+  });
+
+  // Entering the gallery from the footer must also reset Wix's scroll position.
+  if (window.location.hash || document.body.classList.contains("gallery-page")) {
+    showSection();
+  }
 }
 
 menuToggle.addEventListener("click", () => {
@@ -35,7 +57,7 @@ primaryNav.addEventListener("click", (event) => {
 document.querySelectorAll("[data-material]").forEach((card) => {
   card.addEventListener("click", () => {
     materialSelect.value = card.dataset.material;
-    document.querySelector("#request").scrollIntoView({ behavior: "smooth" });
+    document.querySelector("#request").scrollIntoView({ block: "start" });
     materialSelect.focus({ preventScroll: true });
   });
 });
@@ -84,11 +106,6 @@ if (pickupForm) {
   });
 }
 
-const currentYear = document.querySelector("#current-year");
-if (currentYear) {
-  currentYear.textContent = new Date().getFullYear();
-}
-
 document.querySelectorAll("[data-gallery-scroll]").forEach((button) => {
   button.addEventListener("click", () => {
     const gallery = document.querySelector("#scrap-gallery");
@@ -99,19 +116,3 @@ document.querySelectorAll("[data-gallery-scroll]").forEach((button) => {
     gallery.scrollBy({ left: direction * gallery.clientWidth * 0.78, behavior: "smooth" });
   });
 });
-
-if (isEmbedded) {
-  const reportHeight = () => {
-    const height = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
-    window.parent.postMessage({ type: "scrap-website-height", height }, "*");
-  };
-  const resizeObserver = new ResizeObserver(reportHeight);
-  resizeObserver.observe(document.documentElement);
-  resizeObserver.observe(document.body);
-  window.addEventListener("load", reportHeight);
-  window.addEventListener("resize", reportHeight);
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(reportHeight);
-  }
-  reportHeight();
-}
