@@ -1,0 +1,16 @@
+---
+interface Props {
+  document: string;
+}
+
+// The HTML comes from the two version-controlled pages. Rewrite only their
+// local URLs so the original fragments and material selections stay intact.
+const page = Astro.props.document
+  .replaceAll('href="index.html', 'href="/')
+  .replaceAll('href="what-we-buy.html', 'href="/what-we-buy')
+  .replaceAll('src="assets/', 'src="/assets/')
+  .replaceAll('href="assets/', 'href="/assets/')
+  .replace('href="styles.css"', 'href="/styles.css"')
+  .replace('src="script.js"', 'src="/script.js"');
+---
+<Fragment set:html={page} />

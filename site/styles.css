@@ -69,7 +69,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-art { position: relative; width: min(100%, 495px); height: 435px; justify-self: end; isolation: isolate; overflow: hidden; border-radius: 47% 47% 7px 7px; background: #e4e9cd; }
 .hero-art__halo { position: absolute; inset: 0; background: radial-gradient(ellipse at 68% 28%, #f8eab4 0 14%, transparent 14.3%), linear-gradient(147deg,#e1e9ce 10%,#a7c3a0 82%); }
 .hero-art__halo::before { content: ""; position: absolute; width: 330px; height: 330px; top: 84px; left: 77px; border: 1px solid #fff9; border-radius: 50%; box-shadow: 0 0 0 31px #ffffff12, 0 0 0 62px #ffffff0c; }
-.hero-art__label { position: absolute; z-index: 4; left: 24px; top: 23px; display: flex; align-items: center; gap: 8px; color: #375748; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+.hero-art__label { position: absolute; z-index: 4; left: 50%; top: 30px; transform: translateX(-50%); white-space: nowrap; display: flex; align-items: center; gap: 8px; color: #375748; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
 .hero-art__label .status-dot { width: 6px; height: 6px; background: #79a24d; box-shadow: none; }
 .sun-disc { position: absolute; z-index: 0; top: 70px; right: 58px; width: 86px; height: 86px; border-radius: 50%; background: #f5cb6c; box-shadow: 0 0 45px #f4d57d66; }
 .scrap-shape { position: absolute; z-index: 1; box-shadow: 0 15px 21px #25463520; }
@@ -280,7 +280,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   html { scroll-padding-top: 72px; }
   .wrap { width: calc(100% - 38px); }
   .topline__inner { min-height: 32px; font-size: 11px; }
+  .topline__inner > a { text-align: right; }
   .topline__inner > a span { margin-left: 4px; }
+  .topline__inner strong { white-space: nowrap; }
   .header__inner { height: 66px; }
   .brand__mark { width: 33px; height: 33px; }
   .brand__text { font-size: 17px; }
@@ -313,7 +315,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .shape--eight { width: 13%; height: auto; aspect-ratio: 1; left: 70%; top: 60%; border-width: 7px; }
   .coin-card { top: 36%; right: 5%; width: 29%; min-width: 105px; padding: 12px; }
   .coin-card strong { font-size: clamp(14px,4vw,18px); }
-  .hero-art__label { top: 6%; left: 6%; font-size: 9px; }
+  .hero-art__label { top: 11%; font-size: 9px; }
   .hero-art__sticker { right: 7%; bottom: 10%; width: 21%; height: auto; aspect-ratio: 1; font-size: 9px; }
   .hero-art__caption { left: 6%; bottom: 6%; font-size: 10px; }
   .art-scribble { top: 20%; right: 36%; font-size: 27px; }

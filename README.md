@@ -46,4 +46,8 @@ Git Integration & Wix CLI extends Editor X's [concurrent editing](https://suppor
 
 ## Jai Hanuman Scrap website
 
-The static website is in `site/`. The `Deploy static website to GitHub Pages` workflow publishes it from the `main` branch at `https://saikirandusa.github.io/jai-hanuman-scrap-de/`. The Wix Home page embeds that URL so the existing Wix site can display the responsive website while retaining its other pages.
+The shared pages, photos, styles and WhatsApp enquiry logic live in `site/`. The [Wix Headless project](headless/README.md) serves this same content directly on Wix. Use its build, release and test commands for the direct site.
+
+The older Wix Editor project is at the repository root. Its Home page embeds the [GitHub Pages build](https://saikirandusa.github.io/jai-hanuman-scrap-de/), which the GitHub Actions workflow publishes for changes to `site/` on `main`. The Wix Editor and Headless deployments are independent. The Editor uses layout 45, which contains the current website component. Layout 33 predates that component. Keep the Editor project for rollback.
+
+The public URL mapping in `src/public/legacyRoutes.js` is shared by the two deployments. Only listed paths are redirected.
